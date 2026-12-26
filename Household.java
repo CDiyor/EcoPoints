@@ -10,7 +10,7 @@ public class Household {
     private List<RecyclingEvent> events;
     private double totalPoints;
 
-    public Household(String id, String name, String adresse, LocalDate joiningDate) {
+    public Household(String id, String name, String adresse) {
         this.id = id;
         this.name = name;
         this.adresse = adresse;
