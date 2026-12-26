@@ -83,4 +83,41 @@ public class EcoPointsRecyclingTracker {
 
     }
 
+    // method to display all the household with their respective recycling events,
+    // total weight recycled and eco points
+    private static void displayAllHouseHold() {
+        if (households.isEmpty()) {
+            System.out.println("No household registred yet");
+            return;
+        }
+        System.out.println("Registred household");
+        for (Household i : households.values()) {
+            System.out.println(i);
+        }
+    }
+
+    // Method to generate reports with Household with highest total points and total
+    // commmunity recycling weight
+    private static void generateReports() {
+        if (households.isEmpty()) {
+            System.out.println("No household registred yet");
+            return;
+        }
+        Household topHousehold = null;
+
+        for (Household h : households.values()) {
+            if (topHousehold == null || h.getTotalPoints() > topHousehold.getTotalPoints()) {
+                topHousehold = h;
+            }
+        }
+        System.out.println("the household with the most point: " + topHousehold.getName() + " with "
+                + topHousehold.getTotalPoints());
+
+        double weightRecycledTotal = 0.0;
+
+        for (Household h : households.values()) {
+            weightRecycledTotal += h.getTotalWeight();
+        }
+        System.out.println("The total weight of recycled materials in the community: " + weightRecycledTotal + " kg");
+    }
 }
